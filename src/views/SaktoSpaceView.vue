@@ -11,39 +11,46 @@ import { initSaktoSpaceAnimations } from '@/composables/useSaktoSpaceAnimations'
 
 type Feature = {
   title: string
-  subtitle: string
+  description: string
+  badge?: string
   image: string
 }
 
 const features: Feature[] = [
   {
+    title: 'SaaS Analytics Dashboard',
+    description: 'Monitor recent purchases, payments, and high-level performance metrics in one view.',
+    badge: 'Dashboard',
+    image: dashboard,
+  },
+  {
     title: 'AR Product Management',
-    subtitle: 'Products + AR model mapping',
+    description: 'Manage product records and keep AR model mappings accurate for each item.',
+    badge: 'Products',
     image: arProductManagement,
   },
   {
     title: 'Category Management',
-    subtitle: 'Furniture / appliances structure',
+    description: 'Organize furniture, appliances, and other catalog groups with a clear taxonomy.',
+    badge: 'Catalog',
     image: categoryManagement,
   },
   {
-    title: 'Analytics Dashboard',
-    subtitle: 'Purchases, payments, and key metrics',
-    image: dashboard,
-  },
-  {
     title: 'Order Management',
-    subtitle: 'Success, return, and cancel states',
+    description: 'Track deliveries, returns, and cancellations with actionable status controls.',
+    badge: 'Orders',
     image: orderManagement,
   },
   {
     title: 'Payment History',
-    subtitle: 'Refunded, successful, canceled',
+    description: 'Review refunded, successful, and canceled transactions with complete payment context.',
+    badge: 'Payments',
     image: paymentHistory,
   },
   {
     title: 'Promotion Management',
-    subtitle: 'Promo uploads and campaign boosts',
+    description: 'Upload and manage product promotions to boost campaign visibility and conversion.',
+    badge: 'Promotions',
     image: promotionManagement,
   },
 ]
@@ -73,100 +80,98 @@ onUnmounted(() => {
 
 <template>
   <div class="sakto-page">
-    <section class="hero sakto-hero min-h-[86vh] px-4 lg:px-8 relative overflow-hidden">
-      <div class="sakto-orb sakto-orb-a" data-float="left"></div>
-      <div class="sakto-orb sakto-orb-b" data-float="right"></div>
-      <div class="sakto-grid-overlay" data-hero-layer="bg" data-animated></div>
-      <div class="hero-content max-w-7xl w-full grid lg:grid-cols-2 gap-8 items-center">
-        <div class="space-y-6" data-hero-layer="text" data-animated>
-          <div class="badge badge-info badge-outline" data-hero-layer="accent" data-animated>FC Home Center</div>
-          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">SaktoSpace AR Commerce</h1>
-          <p class="text-slate-400 max-w-xl">Image-first showcase of the admin system powering AR shopping workflows.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge badge-primary badge-outline" data-hero-layer="accent" data-animated>Flutter</span>
-            <span class="badge badge-primary badge-outline" data-hero-layer="accent" data-animated>Laravel</span>
-            <span class="badge badge-primary badge-outline" data-hero-layer="accent" data-animated>ARKit / ARCore</span>
-            <span class="badge badge-primary badge-outline" data-hero-layer="accent" data-animated>DaisyUI + Anime.js</span>
-          </div>
-          <div class="flex flex-wrap gap-3" data-hero-layer="accent" data-animated>
-            <a href="https://saktospace.com" target="_blank" rel="noreferrer" class="btn btn-primary">Visit saktospace.com</a>
-            <a href="#sakto-features" class="btn btn-ghost">Explore Visuals</a>
-          </div>
-        </div>
+    <section id="sakto-showcase" class="relative overflow-hidden px-4 py-16 md:py-20 lg:px-8" data-reveal-group>
+      <div class="sakto-gradient sakto-gradient-top"></div>
+      <div class="sakto-gradient sakto-gradient-bottom"></div>
 
-        <div class="mockup-window border border-slate-700/80 bg-slate-900/60 shadow-2xl" data-hero-layer="frame" data-animated>
-          <div class="p-2 md:p-3" data-hero-layer="image" data-animated>
-            <img :src="dashboard" alt="SaktoSpace Dashboard" class="w-full h-[300px] md:h-[420px] object-cover rounded-lg" data-wipe data-animated />
+      <div class="hero min-h-[62vh] rounded-2xl border border-slate-700/70 bg-slate-900/45 shadow-xl backdrop-blur-sm">
+        <div class="hero-content w-full max-w-7xl flex-col gap-10 px-4 py-8 md:px-8 md:py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div class="w-full max-w-2xl space-y-4" data-reveal-text>
+            <span class="badge badge-info badge-outline">AR Commerce</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">Showcase products in 3D and manage operations in one platform</h1>
+            <p class="text-slate-300 md:text-lg">Give teams a modern AR product management workflow with real-time dashboard visibility.</p>
+            <div class="divider divider-start my-1 text-slate-400">Product Demo</div>
+            <p class="text-sm md:text-base text-slate-400">
+              This demo highlights how your team can present interactive 3D products while coordinating catalog, orders, payments, and promotions.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="https://saktospace.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary shadow-lg">
+                Visit SaktoSpace
+              </a>
+              <a href="#platform-features" class="btn btn-outline">View Features</a>
+            </div>
+          </div>
+
+          <div class="mockup-window w-full max-w-3xl rounded-2xl border border-slate-700/80 bg-slate-900/65 shadow-xl" data-reveal-text>
+            <div class="model-panel p-3 md:p-4">
+              <model-viewer
+                src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                alt="3D product preview"
+                camera-controls
+                auto-rotate
+                rotation-per-second="12deg"
+                exposure="1"
+                shadow-intensity="0.85"
+                environment-image="neutral"
+                interaction-prompt="none"
+                class="sakto-model-viewer"
+              ></model-viewer>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="sakto-features" class="px-4 lg:px-8 py-14" data-reveal data-animated>
-      <div class="max-w-7xl mx-auto mb-8">
-        <h2 class="text-3xl md:text-5xl font-bold">Cinematic Feature Frames</h2>
+    <section id="platform-features" class="px-4 pb-16 md:pb-20 lg:px-8" data-reveal-group>
+      <div class="max-w-7xl mx-auto mb-7" data-reveal-text>
+        <h2 class="text-2xl md:text-4xl font-bold text-slate-100">Platform Features</h2>
+        <p class="mt-2 text-slate-400">Modern SaaS modules designed for scalable AR commerce workflows.</p>
       </div>
-      <div class="max-w-7xl mx-auto grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         <article
           v-for="feature in features"
           :key="feature.title"
-          class="card glass bg-slate-900/60 border border-slate-700/70 overflow-hidden cursor-pointer"
-          data-layered
-          data-tilt
-          data-animated
+          class="card sakto-card rounded-2xl overflow-hidden cursor-pointer"
+          data-reveal-card
+          data-hover-lift
           @click="openPreview(feature)"
         >
-          <figure class="overflow-hidden">
-            <img :src="feature.image" :alt="feature.title" loading="lazy" class="h-64 w-full object-cover transition-transform duration-500" data-wipe data-parallax data-speed="20" data-animated />
+          <figure class="sakto-card-figure overflow-hidden">
+            <img
+              :src="feature.image"
+              :alt="feature.title"
+              loading="lazy"
+              class="feature-image h-56 w-full object-cover rounded-2xl"
+            />
           </figure>
-          <div class="card-body p-4">
-            <h3 class="card-title text-lg">{{ feature.title }}</h3>
-            <p class="text-slate-400 text-sm">{{ feature.subtitle }}</p>
-            <div class="card-actions justify-end">
-              <span class="btn btn-sm btn-outline">Preview</span>
+          <div class="card-body p-5 gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="card-title text-lg leading-tight text-slate-100">{{ feature.title }}</h3>
+              <span v-if="feature.badge" class="badge badge-primary badge-outline sakto-badge">{{ feature.badge }}</span>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">{{ feature.description }}</p>
+            <div class="card-actions justify-end pt-1">
+              <span class="btn btn-sm btn-outline sakto-preview-btn">Preview</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="px-4 lg:px-8 py-10" data-reveal data-animated>
-      <div class="max-w-7xl mx-auto">
-        <div class="carousel rounded-box w-full gap-4">
-          <div v-for="feature in features" :key="`carousel-${feature.title}`" class="carousel-item w-[88%] md:w-[62%] lg:w-[42%]">
-            <div class="relative w-full overflow-hidden rounded-2xl border border-slate-700/80" data-layered>
-              <img :src="feature.image" :alt="feature.title" class="w-full h-[300px] md:h-[360px] object-cover" data-carousel-image data-parallax data-speed="10" data-animated />
-              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                <p class="font-semibold">{{ feature.title }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="px-4 lg:px-8 py-16" data-reveal data-animated>
-      <div class="max-w-7xl mx-auto card glass border border-slate-700/70 bg-slate-900/55">
-        <div class="card-body">
-          <h2 class="text-2xl md:text-4xl font-bold" data-layered>Live AR shopping flow for FC Home Center</h2>
-          <p class="text-slate-400 max-w-2xl" data-layered>Visual-first experience with smooth transitions, layered reveals, and responsive motion.</p>
-          <div class="card-actions" data-layered>
-            <a href="https://saktospace.com" target="_blank" rel="noreferrer" class="btn btn-primary">Open saktospace.com</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <dialog id="sakto_preview_modal" class="modal">
-      <div class="modal-box max-w-5xl p-0 bg-slate-900 border border-slate-700">
+      <div class="modal-box max-w-5xl p-0 rounded-2xl bg-slate-900 border border-slate-700">
         <figure class="max-h-[70vh] overflow-hidden">
-          <img v-if="selectedFeature" :src="selectedFeature.image" :alt="selectedFeature.title" class="w-full object-cover" />
+          <img v-if="selectedFeature" :src="selectedFeature.image" :alt="selectedFeature.title" class="w-full object-cover rounded-t-2xl" />
         </figure>
         <div class="p-5">
-          <h3 class="font-bold text-xl">{{ selectedFeature?.title }}</h3>
-          <p class="text-slate-400 mt-2">{{ selectedFeature?.subtitle }}</p>
-          <div class="mt-4">
-            <a href="https://saktospace.com" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">Visit saktospace.com</a>
+          <div class="flex items-center gap-3">
+            <h3 class="font-bold text-xl">{{ selectedFeature?.title }}</h3>
+            <span v-if="selectedFeature?.badge" class="badge badge-primary badge-outline">{{ selectedFeature.badge }}</span>
+          </div>
+          <p class="text-slate-300 mt-2">{{ selectedFeature?.description }}</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="https://saktospace.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit saktospace.com</a>
+            <button class="btn btn-ghost btn-sm" @click="closePreview">Close</button>
           </div>
         </div>
       </div>
@@ -182,63 +187,116 @@ onUnmounted(() => {
   background: radial-gradient(circle at top, #0e1628 0%, #080c14 45%, #060912 100%);
   color: #e2e8f0;
   min-height: 100%;
-  overflow: hidden;
 }
 
-.sakto-hero {
-  position: relative;
-  padding: 5.5rem 1.5rem 4rem;
-  overflow: hidden;
-}
-
-.sakto-grid-overlay {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-  background-size: 54px 54px;
-  mask-image: radial-gradient(circle at 30% 20%, #000 0%, transparent 74%);
-  pointer-events: none;
-}
-
-.sakto-orb {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-.sakto-orb-a {
-  width: 360px;
-  height: 360px;
-  background: rgba(59, 130, 246, 0.22);
-  top: -80px;
-  right: -100px;
-}
-
-.sakto-orb-b {
-  width: 300px;
-  height: 300px;
-  background: rgba(6, 182, 212, 0.18);
-  bottom: -100px;
-  left: -80px;
-}
-
-[data-animated] {
+[data-reveal-text],
+[data-reveal-card] {
   opacity: 0;
+  transform: translateY(24px) scale(0.98);
 }
 
-[data-tilt] {
-  transform-style: preserve-3d;
-  will-change: transform;
+.sakto-card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.62) 100%),
+    linear-gradient(120deg, rgba(59, 130, 246, 0.09) 0%, rgba(6, 182, 212, 0.04) 100%);
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
 }
 
-[data-wipe] {
-  clip-path: inset(0% 0% 100% 0%);
+.sakto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.75), rgba(59, 130, 246, 0.35));
+  opacity: 0.65;
 }
 
-.carousel-item img {
-  transition: transform 0.3s ease;
+.sakto-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.sakto-card-figure {
+  padding: 0.85rem 0.85rem 0;
+}
+
+.sakto-gradient {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sakto-gradient-top {
+  top: -120px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.sakto-gradient-bottom {
+  bottom: -120px;
+  left: -80px;
+  width: 260px;
+  height: 260px;
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+}
+
+.model-panel {
+  border: 1px solid rgba(100, 116, 139, 0.32);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.74), rgba(15, 23, 42, 0.58));
+}
+
+.sakto-model-viewer {
+  width: 100%;
+  height: 360px;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.2), rgba(15, 23, 42, 0.95) 68%);
+}
+
+@media (max-width: 767px) {
+  .sakto-model-viewer {
+    height: 290px;
+  }
+}
+
+.feature-image {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.sakto-card:hover .feature-image {
+  transform: scale(1.045);
+  filter: brightness(1.05);
+}
+
+.sakto-badge {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  background: rgba(14, 116, 144, 0.14);
+}
+
+.sakto-preview-btn {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+.sakto-preview-btn:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(14, 116, 144, 0.2);
 }
 </style>
 

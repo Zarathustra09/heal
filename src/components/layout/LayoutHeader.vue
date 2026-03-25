@@ -14,7 +14,7 @@ const isHome = computed(() => route.path === '/')
 
       <nav class="layout-nav">
         <RouterLink to="/" class="layout-link">Home</RouterLink>
-        <RouterLink to="/projects/saktospace" class="layout-link">SaktoSpace</RouterLink>
+<!--        <RouterLink to="/projects/saktospace" class="layout-link">SaktoSpace</RouterLink>-->
         <a v-if="isHome" href="#projects" class="layout-link">Projects</a>
         <a v-if="isHome" href="#contact" class="layout-link">Contact</a>
       </nav>

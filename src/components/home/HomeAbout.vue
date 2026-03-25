@@ -22,7 +22,7 @@ import { aboutBadges, aboutHighlights } from '@/data/homeData'
             </div>
             <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
               <span class="a-badge blue">Philippines</span>
-              <span class="a-badge green">3+ yrs</span>
+              <span class="a-badge green">5+ yrs</span>
             </div>
           </div>
         </div>

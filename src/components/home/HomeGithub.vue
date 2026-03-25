@@ -29,7 +29,7 @@ import { repos } from '@/data/homeData'
 
       <div style="text-align: center; margin-top: 2.5rem;" class="reveal">
         <a href="https://github.com/Zarathustra09?tab=repositories" target="_blank" rel="noreferrer" class="btn-ghost" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-          View All 68 Repositories ->
+          View All 100+ Repositories ->
         </a>
       </div>
     </div>
