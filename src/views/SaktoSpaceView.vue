@@ -115,7 +115,9 @@ onUnmounted(() => {
                 environment-image="neutral"
                 interaction-prompt="none"
                 class="sakto-model-viewer"
-              ></model-viewer>
+              >
+
+              </model-viewer>
             </div>
           </div>
         </div>

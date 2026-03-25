@@ -5,8 +5,10 @@ import { projects } from '@/data/homeData'
 const decoratedProjects = computed(() =>
   projects.map((project) => ({
     ...project,
-    isInternal: project.name.toLowerCase().includes('saktospace'),
-    to: '/projects/saktospace',
+    isInternal:
+      project.name.toLowerCase().includes('saktospace') ||
+      project.name.toLowerCase().includes('sentrisafe'),
+    to: project.name.toLowerCase().includes('sentrisafe') ? '/projects/sentrisafe' : '/projects/saktospace',
   })),
 )
 </script>
