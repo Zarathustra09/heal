@@ -10,7 +10,7 @@ const isHome = computed(() => route.path === '/')
 <template>
   <header class="layout-header">
     <div class="layout-header-inner">
-      <RouterLink to="/" class="brand">JP.</RouterLink>
+      <RouterLink to="/" class="brand">Heal</RouterLink>
 
       <nav class="layout-nav">
         <RouterLink to="/" class="layout-link">Home</RouterLink>
@@ -30,8 +30,8 @@ const isHome = computed(() => route.path === '/')
   right: 0;
   z-index: 1000;
   height: 60px;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.15);
-  background: rgba(8, 12, 20, 0.88);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+  background: rgba(10, 6, 3, 0.9);
   backdrop-filter: blur(16px);
 }
 
@@ -50,7 +50,7 @@ const isHome = computed(() => route.path === '/')
   font-size: 1.1rem;
   font-weight: 800;
   text-decoration: none;
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -71,7 +71,7 @@ const isHome = computed(() => route.path === '/')
 
 .layout-link:hover,
 .router-link-active.layout-link {
-  color: #3b82f6;
+  color: #f59e0b;
 }
 </style>
 

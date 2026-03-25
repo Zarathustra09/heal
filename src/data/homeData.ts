@@ -72,10 +72,10 @@ export const projects: Project[] = [
     href: 'https://albertomansionbinan.com',
     type: 'Reservation System',
     description:
-      'Reservation and visitor management platform for a historical colonial landmark in Binan City, Laguna. Includes visitor feedback, gallery showcasing, event booking, and real-time satisfaction ratings.',
+      'Reservation and visitor management platform for a historical colonial landmark in Biñan City, Laguna. Includes visitor feedback, gallery showcasing, event booking, and real-time satisfaction ratings.',
     tags: ['Laravel', 'Blade', 'MySQL', 'PHP', 'Bootstrap'],
     icon: '🏛️',
-    previewLabel: 'BINAN MUSEUM',
+    previewLabel: 'BIÑAN MUSEUM',
     previewName: 'Alberto Mansion',
     previewBackground: 'linear-gradient(135deg,#1e1b4b,#312e81)',
     iconBackground: 'rgba(99,102,241,0.2)',

@@ -11,8 +11,7 @@ import { heroTechBadges } from '@/data/homeData'
     <div class="hero-inner">
       <div id="hero-eyebrow" class="hero-eyebrow">&lt; Full Stack Developer / Philippines &gt;</div>
       <h1 id="hero-name" class="hero-name">
-        <span>Joshua</span>
-        <span>Pardo</span>
+        <span>Heal</span>
       </h1>
       <p id="hero-title" class="hero-title">
         Building <strong>real-world systems</strong> - From AR e-commerce to AI safety routing

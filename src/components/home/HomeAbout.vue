@@ -12,9 +12,9 @@ import { aboutBadges, aboutHighlights } from '@/data/homeData'
             <div class="float-shape fs2"></div>
             <div class="float-shape fs3"></div>
             <div class="avatar-ring">
-              <div class="avatar-inner">JP</div>
+              <div class="avatar-inner">H</div>
             </div>
-            <div class="profile-name">Joshua Pardo</div>
+            <div class="profile-name">Heal</div>
             <div class="profile-role">FULL STACK DEVELOPER</div>
             <div class="status-dot">
               <div class="dot"></div>
@@ -32,7 +32,7 @@ import { aboutBadges, aboutHighlights } from '@/data/homeData'
           <h2 class="section-title reveal">Freelance Dev<br />Building Real Solutions</h2>
           <div class="divider-line reveal"></div>
           <p class="about-bio reveal">
-            I'm Joshua Pardo, a freelance full stack developer based in the Philippines with hands-on experience building production-grade web systems across diverse industries - from cultural heritage platforms to augmented reality e-commerce. I specialize in end-to-end development: from backend architecture to polished frontends.
+            I'm Heal, a freelance full stack developer based in the Philippines with hands-on experience building production-grade web systems across diverse industries - from cultural heritage platforms to augmented reality e-commerce. I specialize in end-to-end development: from backend architecture to polished frontends.
           </p>
           <ul id="about-list" class="about-highlights">
             <li v-for="item in aboutHighlights" :key="item">{{ item }}</li>

@@ -101,8 +101,8 @@ onUnmounted(() => {
         <div class="hero-content w-full max-w-7xl flex-col gap-10 px-4 py-8 md:px-8 md:py-10 lg:flex-row lg:items-center lg:justify-between">
           <div class="w-full max-w-2xl space-y-4" data-reveal-text>
             <span class="badge badge-warning badge-outline">Museum Operations Platform</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">Centralize reservations, events, and CMS workflows for Alberto Mansion Binan</h1>
-            <p class="text-slate-300 md:text-lg">A unified platform for visitor reservations, museum events, and content management in Binan City.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">Centralize reservations, events, and CMS workflows for Alberto Mansion Biñan</h1>
+            <p class="text-slate-300 md:text-lg">A unified platform for visitor reservations, museum events, and content management in Biñan City.</p>
             <div class="divider divider-start my-1 text-slate-400">Heritage Management</div>
             <p class="text-sm md:text-base text-slate-400">
               This case study highlights an end-to-end museum system that supports staff operations while giving guests a polished public experience.

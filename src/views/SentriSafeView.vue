@@ -83,10 +83,10 @@ onUnmounted(() => {
       <div class="sentri-gradient sentri-gradient-top"></div>
       <div class="sentri-gradient sentri-gradient-bottom"></div>
 
-      <div class="hero min-h-[62vh] rounded-2xl border border-emerald-800/70 bg-slate-900/45 shadow-xl backdrop-blur-sm">
+      <div class="hero min-h-[62vh] rounded-2xl border border-amber-800/60 bg-slate-900/45 shadow-xl backdrop-blur-sm">
         <div class="hero-content w-full max-w-7xl flex-col gap-10 px-4 py-8 md:px-8 md:py-10 lg:flex-row lg:items-center lg:justify-between">
           <div class="w-full max-w-2xl space-y-4" data-reveal-text>
-            <span class="badge badge-success badge-outline">Crime Reporting Platform</span>
+            <span class="badge badge-warning badge-outline">Crime Reporting Platform</span>
             <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-100">Coordinate crime reporting operations with an API-first admin platform</h1>
             <p class="text-slate-300 md:text-lg">SentriSafe powers backend workflows while the mobile application delivers the experience to field users.</p>
             <div class="divider divider-start my-1 text-slate-400">Public Safety Ops</div>
@@ -94,14 +94,14 @@ onUnmounted(() => {
               This case study demonstrates how the web API dashboard manages reports, approvals, announcements, and role governance for a crime reporting ecosystem.
             </p>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="https://sentrisafe.net" target="_blank" rel="noopener noreferrer" class="btn btn-success shadow-lg">
+              <a href="https://sentrisafe.net" target="_blank" rel="noopener noreferrer" class="btn btn-warning shadow-lg text-slate-900">
                 Visit SentriSafe
               </a>
               <a href="#platform-features" class="btn btn-outline">View Features</a>
             </div>
           </div>
 
-          <div class="mockup-window w-full max-w-3xl rounded-2xl border border-emerald-800/70 bg-slate-900/65 shadow-xl" data-reveal-text>
+          <div class="mockup-window w-full max-w-3xl rounded-2xl border border-amber-800/60 bg-slate-900/65 shadow-xl" data-reveal-text>
             <div class="model-panel p-3 md:p-4">
               <img
                 :src="aiCrimeMap"
@@ -140,7 +140,7 @@ onUnmounted(() => {
           <div class="card-body p-5 gap-3">
             <div class="flex items-center justify-between gap-3">
               <h3 class="card-title text-lg leading-tight text-slate-100">{{ feature.title }}</h3>
-              <span v-if="feature.badge" class="badge badge-success badge-outline sentri-badge">{{ feature.badge }}</span>
+              <span v-if="feature.badge" class="badge badge-warning badge-outline sentri-badge">{{ feature.badge }}</span>
             </div>
             <p class="text-slate-400 text-sm leading-relaxed">{{ feature.description }}</p>
             <div class="card-actions justify-end pt-1">
@@ -152,18 +152,18 @@ onUnmounted(() => {
     </section>
 
     <dialog id="sentri_preview_modal" class="modal">
-      <div class="modal-box max-w-5xl p-0 rounded-2xl bg-slate-900 border border-emerald-800/70">
+      <div class="modal-box max-w-5xl p-0 rounded-2xl bg-slate-900 border border-amber-800/60">
         <figure class="max-h-[70vh] overflow-hidden">
           <img v-if="selectedFeature" :src="selectedFeature.image" :alt="selectedFeature.title" class="w-full object-cover rounded-t-2xl" />
         </figure>
         <div class="p-5">
           <div class="flex items-center gap-3">
             <h3 class="font-bold text-xl">{{ selectedFeature?.title }}</h3>
-            <span v-if="selectedFeature?.badge" class="badge badge-success badge-outline">{{ selectedFeature.badge }}</span>
+            <span v-if="selectedFeature?.badge" class="badge badge-warning badge-outline">{{ selectedFeature.badge }}</span>
           </div>
           <p class="text-slate-300 mt-2">{{ selectedFeature?.description }}</p>
           <div class="mt-4 flex flex-wrap gap-3">
-            <a href="https://sentrisafe.net" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">Visit sentrisafe.net</a>
+            <a href="https://sentrisafe.net" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm text-slate-900">Visit sentrisafe.net</a>
             <button class="btn btn-ghost btn-sm" @click="closePreview">Close</button>
           </div>
         </div>
@@ -177,7 +177,7 @@ onUnmounted(() => {
 
 <style scoped>
 .sentri-page {
-  background: radial-gradient(circle at top, #0b1f1a 0%, #071310 45%, #050b09 100%);
+  background: radial-gradient(circle at top, #24170a 0%, #120b05 45%, #0a0603 100%);
   color: #e2e8f0;
   min-height: 100%;
 }
@@ -192,8 +192,8 @@ onUnmounted(() => {
   position: relative;
   background:
     linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.62) 100%),
-    linear-gradient(120deg, rgba(16, 185, 129, 0.14) 0%, rgba(52, 211, 153, 0.06) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+    linear-gradient(120deg, rgba(245, 158, 11, 0.12) 0%, rgba(251, 191, 36, 0.05) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   overflow: hidden;
@@ -206,12 +206,12 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.8), rgba(52, 211, 153, 0.45));
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.8), rgba(245, 158, 11, 0.45));
   opacity: 0.65;
 }
 
 .sentri-card:hover {
-  border-color: rgba(52, 211, 153, 0.55);
+  border-color: rgba(251, 191, 36, 0.55);
 }
 
 .sentri-card-figure {
@@ -231,7 +231,7 @@ onUnmounted(() => {
   right: -80px;
   width: 280px;
   height: 280px;
-  background: rgba(16, 185, 129, 0.22);
+  background: rgba(245, 158, 11, 0.2);
 }
 
 .sentri-gradient-bottom {
@@ -239,7 +239,7 @@ onUnmounted(() => {
   left: -80px;
   width: 260px;
   height: 260px;
-  background: rgba(52, 211, 153, 0.18);
+  background: rgba(251, 191, 36, 0.16);
 }
 
 .hero {
@@ -248,7 +248,7 @@ onUnmounted(() => {
 }
 
 .model-panel {
-  border: 1px solid rgba(16, 185, 129, 0.32);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   border-radius: 1rem;
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.74), rgba(15, 23, 42, 0.58));
 }
@@ -258,7 +258,7 @@ onUnmounted(() => {
   height: 360px;
   object-fit: cover;
   border-radius: 1rem;
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  border: 1px solid rgba(251, 191, 36, 0.28);
 }
 
 @media (max-width: 767px) {
@@ -278,19 +278,19 @@ onUnmounted(() => {
 }
 
 .sentri-badge {
-  border-color: rgba(52, 211, 153, 0.45);
-  color: #86efac;
-  background: rgba(6, 95, 70, 0.2);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+  background: rgba(146, 64, 14, 0.2);
 }
 
 .sentri-preview-btn {
-  border-color: rgba(52, 211, 153, 0.35);
-  color: #bbf7d0;
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
 }
 
 .sentri-preview-btn:hover {
-  border-color: rgba(52, 211, 153, 0.75);
-  background: rgba(6, 95, 70, 0.28);
+  border-color: rgba(251, 191, 36, 0.75);
+  background: rgba(146, 64, 14, 0.28);
 }
 </style>
 
