@@ -2,14 +2,26 @@
 import { computed } from 'vue'
 import { projects } from '@/data/homeData'
 
+const getInternalProjectRoute = (projectName: string) => {
+  const normalizedName = projectName.toLowerCase()
+
+  if (normalizedName.includes('saktospace')) return '/projects/saktospace'
+  if (normalizedName.includes('sentrisafe')) return '/projects/sentrisafe'
+  if (normalizedName.includes('alberto mansion')) return '/projects/alberto-mansion'
+
+  return null
+}
+
 const decoratedProjects = computed(() =>
-  projects.map((project) => ({
-    ...project,
-    isInternal:
-      project.name.toLowerCase().includes('saktospace') ||
-      project.name.toLowerCase().includes('sentrisafe'),
-    to: project.name.toLowerCase().includes('sentrisafe') ? '/projects/sentrisafe' : '/projects/saktospace',
-  })),
+  projects.map((project) => {
+    const route = getInternalProjectRoute(project.name)
+
+    return {
+      ...project,
+      isInternal: Boolean(route),
+      to: route,
+    }
+  }),
 )
 </script>
 
